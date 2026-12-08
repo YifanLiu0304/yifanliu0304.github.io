@@ -238,6 +238,11 @@
     }
     #research > .container > p { margin-top: 2rem; font-size: 1.06rem; }
     .tag { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 99px; color: var(--ink-2); }
+    .sub-label.collapsible { cursor: pointer; user-select: none; }
+    .sub-label.collapsible .chevron { display: inline-block; font-size: 0.85em; transition: transform 0.2s ease; }
+    .sub-label.collapsible.open .chevron { transform: rotate(90deg); }
+    .pub-list.collapsible { display: none; }
+    .pub-list.collapsible.open { display: block; }
 
     /* ─── Teaching ───────────────────────────────── */
     .course-grid {
@@ -427,8 +432,8 @@
     <h2>Research</h2>
 
     <!-- ── WORKING PAPERS ── -->
-    <h3 class="sub-label">Working papers</h3>
-    <ul class="pub-list">
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Working papers</span></h3>
+    <ul class="pub-list collapsible">
 
       <li class="pub-item">
         <div class="pub-title">Why is EV charging so unreliable? The effects of competition on supplementary service quality</div>
@@ -477,8 +482,8 @@
     </ul>
 
     <!-- ── WORK IN PROGRESS ── -->
-    <h3 class="sub-label">Selected work in progress</h3>
-    <ul class="pub-list">
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Selected work in progress</span></h3>
+    <ul class="pub-list collapsible">
 
       <li class="pub-item">
         <div class="pub-title">Kinetic externalities of electric vehicles</div>
@@ -513,8 +518,8 @@
     </ul>
 
     <!-- ── PUBLICATIONS ── -->
-    <h3 class="sub-label">Publications</h3>
-    <ul class="pub-list">
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Publications</span></h3>
+    <ul class="pub-list collapsible">
 
       <li class="pub-item">
         <div class="pub-title">Reliability of electric vehicle charging infrastructure: A cross-lingual deep learning approach</div>
@@ -695,6 +700,22 @@
     <ul class="post-list">
       <li class="post-item">
         <div class="post-row">
+          <span class="post-date">Nov 2026</span>
+          <span class="post-body">
+            At the 2026 APPAM Fall Research Conference in Boston, I organized the panel
+            <em>"Advances in Clean Energy under Federal Policy Shifts: Dynamic Pricing, Supply Chains,
+            and Non-Targeted Incentives,"</em> where I presented
+            <em>"How Effective Are Non-Targeted Policies in Accelerating Clean Energy Infrastructure
+            Deployment Under Changing Federal Policy Priorities?"</em> I also presented
+            <em>"Battery Energy Storage Deployment: Transforming Planning to the Radical Average"</em>
+            (with Stephanie Lenhart and Elizabeth J. Wilson) on the panel "Innovation and Risk in the
+            Power Grid," and served as discussant for "Governing Clean Technology Diffusion Across
+            Society: From Firm Innovation to Household Adoption."
+          </span>
+        </div>
+      </li>
+      <li class="post-item">
+        <div class="post-row">
           <span class="post-date">Apr 2026</span>
           <span class="post-body">
             I am deeply honored to receive the 2026 William H. Read Award — the highest distinction
@@ -736,6 +757,13 @@ document.addEventListener('DOMContentLoaded', function() {
   }, { rootMargin: '-45% 0px -50% 0px' });
   document.querySelectorAll('section[id]').forEach(function(sec) { obs.observe(sec); });
 });
+
+function toggleResearchSection(label) {
+  var list = label.nextElementSibling;
+  var open = list.classList.toggle('open');
+  label.classList.toggle('open', open);
+  label.setAttribute('aria-expanded', open);
+}
 
 function toggleAbstract(btn) {
   var abstract = btn.closest('.pub-item').querySelector('.abstract-text');

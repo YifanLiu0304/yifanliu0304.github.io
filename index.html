@@ -239,22 +239,40 @@
     #research > .container > p { margin-top: 2rem; font-size: 1.06rem; }
     .tag { display: inline-block; font-size: 0.75rem; padding: 0.1rem 0.5rem; border: 1px solid var(--border); border-radius: 99px; color: var(--ink-2); }
     .sub-label.collapsible {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       cursor: pointer;
       user-select: none;
-      font-size: 2rem;
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 500;
       letter-spacing: normal;
       text-transform: none;
-      padding: 1.1rem 1.4rem;
-      margin-top: 2.6rem;
-      border: 2px solid var(--accent);
+      padding: 1rem 1.4rem;
+      margin: 1.2rem 0 0;
+      gap: 1rem;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      background: var(--surface);
+      background: var(--accent-l);
       color: var(--accent);
     }
-    .sub-label.collapsible:hover { background: var(--accent); color: #fff; }
-    .sub-label.collapsible::after { display: none; }
-    .sub-label.collapsible .chevron { display: inline-block; font-size: 1em; transition: transform 0.2s ease; margin-right: 0.3rem; }
+    .sub-label.collapsible:hover { border-color: var(--accent); }
+    .sub-label.collapsible::after { display: none; content: none; }
+    .sub-label.collapsible .label-left { display: flex; align-items: center; gap: 0.7rem; }
+    .sub-label.collapsible .chevron { display: inline-block; font-size: 0.9em; transition: transform 0.2s ease; }
     .sub-label.collapsible.open .chevron { transform: rotate(90deg); }
+    .sub-label.collapsible .view-link {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .sub-label.collapsible .arrow { display: inline-block; transition: transform 0.2s ease; }
+    .sub-label.collapsible.open .arrow { transform: rotate(90deg); }
     .pub-list.collapsible { display: none; }
     .pub-list.collapsible.open { display: block; }
 
@@ -448,7 +466,7 @@
     <h2>Research</h2>
 
     <!-- ── WORKING PAPERS ── -->
-    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Working papers</span></h3>
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="label-left"><span class="chevron">›</span><span>Working papers</span></span><span class="view-link"><span class="view-text">View work</span><span class="arrow">→</span></span></h3>
     <ul class="pub-list collapsible">
 
       <li class="pub-item">
@@ -498,7 +516,7 @@
     </ul>
 
     <!-- ── WORK IN PROGRESS ── -->
-    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Selected work in progress</span></h3>
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="label-left"><span class="chevron">›</span><span>Selected work in progress</span></span><span class="view-link"><span class="view-text">View work</span><span class="arrow">→</span></span></h3>
     <ul class="pub-list collapsible">
 
       <li class="pub-item">
@@ -534,7 +552,7 @@
     </ul>
 
     <!-- ── PUBLICATIONS ── -->
-    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="chevron">▸</span><span>Publications</span></h3>
+    <h3 class="sub-label collapsible" role="button" tabindex="0" aria-expanded="false" onclick="toggleResearchSection(this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleResearchSection(this);}"><span class="label-left"><span class="chevron">›</span><span>Publications</span></span><span class="view-link"><span class="view-text">View work</span><span class="arrow">→</span></span></h3>
     <ul class="pub-list collapsible">
 
       <li class="pub-item">
@@ -784,6 +802,8 @@ function toggleResearchSection(label) {
   var open = list.classList.toggle('open');
   label.classList.toggle('open', open);
   label.setAttribute('aria-expanded', open);
+  var viewText = label.querySelector('.view-text');
+  if (viewText) viewText.textContent = open ? 'Hide work' : 'View work';
 }
 
 function toggleAbstract(btn) {
